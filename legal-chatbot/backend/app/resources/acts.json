@@ -1,0 +1,11 @@
+[
+  {"id": "bns", "name": "Bharatiya Nyaya Sanhita, 2023", "aliases": ["bns", "bharatiya nyaya sanhita"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/8007a80e-259b-429d-9ca4-1a2f474b5000/content"},
+  {"id": "bnss", "name": "Bharatiya Nagarik Suraksha Sanhita, 2023", "aliases": ["bnss", "bharatiya nagarik suraksha sanhita"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/73f93470-5f6a-4f0f-bc23-1309e32b9554/content"},
+  {"id": "bsa", "name": "Bharatiya Sakshya Adhiniyam, 2023", "aliases": ["bsa", "bharatiya sakshya adhiniyam"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/fa0f7526-d871-41f2-a644-2a42952211f5/content"},
+  {"id": "ni", "name": "Negotiable Instruments Act, 1881", "aliases": ["ni act", "negotiable instruments act"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/82bf1927-5e52-4aab-a876-50552c5952cd/content"},
+  {"id": "constitution", "name": "Constitution of India", "unit": "Article", "aliases": ["constitution", "constitution of india"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/5266be94-8cd4-45e5-b0ab-bd36b8c01f4f/content"},
+  {"id": "cpa", "name": "Consumer Protection Act, 2019", "aliases": ["cpa", "consumer protection act"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/0fafbf84-a511-49f7-a923-9bc4f5c54e68/content"},
+  {"id": "rti", "name": "Right to Information Act, 2005", "aliases": ["rti", "rti act", "right to information act"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/78f68a27-8902-4081-8d53-a3932264ca52/content"},
+  {"id": "it", "name": "Information Technology Act, 2000", "aliases": ["it act", "information technology act"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/770a7d02-48f2-4274-bab9-10d0f48ee264/content"},
+  {"id": "dv", "name": "Protection of Women from Domestic Violence Act, 2005", "aliases": ["pwdva", "dv act", "domestic violence act"], "url": "https://indiacode.gov.in/server/api/core/bitstreams/6b88d866-050f-4779-a212-6676d85e1519/content"}
+]

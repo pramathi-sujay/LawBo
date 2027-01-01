@@ -1,0 +1,84 @@
+{"question": "my cheque bounced because of insufficient funds, is that a crime", "expected": ["ni:138"]}
+{"question": "how many days do I have to send a notice after a cheque bounces", "expected": ["ni:138"]}
+{"question": "where and when can I file a cheque bounce case", "expected": ["ni:142"]}
+{"question": "does the court assume the cheque was given for a debt", "expected": ["ni:139"]}
+{"question": "can a company director be punished for a bounced cheque", "expected": ["ni:141"]}
+{"question": "can a cheque bounce case be settled between the parties", "expected": ["ni:147"]}
+{"question": "can I get interim compensation in a cheque bounce case", "expected": ["ni:143A"]}
+{"question": "can the magistrate order the police to investigate if they refuse my complaint", "expected": ["bnss:175", "bnss:173"]}
+{"question": "can I file a zero FIR at any police station", "expected": ["bnss:173"]}
+{"question": "can I get money and maintenance under the domestic violence act", "expected": ["dv:20"]}
+{"question": "can I get custody of my children in a domestic violence case", "expected": ["dv:21"]}
+{"question": "who is a protection officer", "expected": ["dv:8", "dv:9", "dv:2"]}
+{"question": "What is the punishment for murder?", "expected": ["bns:103"]}
+{"question": "my husband and his family beat me for dowry", "expected": ["bns:85", "dv:3", "bns:80"]}
+{"question": "someone cheated me and took my money", "expected": ["bns:318"]}
+{"question": "a man keeps following me and messaging me even after I said no", "expected": ["bns:78"]}
+{"question": "someone stole my phone", "expected": ["bns:303"]}
+{"question": "driver killed a pedestrian by careless driving", "expected": ["bns:106", "bns:281"]}
+{"question": "someone is threatening to hurt me", "expected": ["bns:351"]}
+{"question": "he is spreading lies about me to ruin my reputation", "expected": ["bns:356"]}
+{"question": "threw acid on her face", "expected": ["bns:124"]}
+{"question": "what happens if a person marries again while the first wife is alive", "expected": ["bns:82"]}
+{"question": "police refuse to register my FIR", "expected": ["bnss:173"]}
+{"question": "can police arrest me without a warrant", "expected": ["bnss:35"]}
+{"question": "how long can police keep me in custody before taking me to a magistrate", "expected": ["bnss:58", "bnss:187"]}
+{"question": "how do I get anticipatory bail", "expected": ["bnss:482"]}
+{"question": "can my wife claim monthly maintenance from me", "expected": ["bnss:144"]}
+{"question": "is a WhatsApp chat valid evidence in court", "expected": ["bsa:63", "bsa:61", "bsa:62"]}
+{"question": "is a confession made to a police officer valid", "expected": ["bsa:23"]}
+{"question": "who has to prove the case in court", "expected": ["bsa:104", "bsa:105"]}
+{"question": "right to equality before law", "expected": ["constitution:14"]}
+{"question": "freedom of speech and expression", "expected": ["constitution:19"]}
+{"question": "right to life and personal liberty", "expected": ["constitution:21"]}
+{"question": "is education a fundamental right for children", "expected": ["constitution:21A"]}
+{"question": "is untouchability illegal", "expected": ["constitution:17"]}
+{"question": "can I go directly to the Supreme Court if my fundamental rights are violated", "expected": ["constitution:32"]}
+{"question": "how can the Constitution be amended", "expected": ["constitution:368"]}
+{"question": "how do I file a consumer complaint about a defective product", "expected": ["cpa:35", "cpa:2", "cpa:17"]}
+{"question": "what are the rights of a consumer", "expected": ["cpa:2"]}
+{"question": "penalty for a misleading advertisement", "expected": ["cpa:21", "cpa:89"]}
+{"question": "time limit for filing a consumer complaint", "expected": ["cpa:69"]}
+{"question": "how do I file an RTI application", "expected": ["rti:6"]}
+{"question": "how many days does the government have to reply to an RTI request", "expected": ["rti:7"]}
+{"question": "what information can be refused under RTI", "expected": ["rti:8"]}
+{"question": "my RTI was ignored, how do I appeal", "expected": ["rti:19"]}
+{"question": "someone used my password and identity online", "expected": ["it:66C"]}
+{"question": "punishment for posting obscene content online", "expected": ["it:67"]}
+{"question": "someone hacked my computer", "expected": ["it:66", "it:43"]}
+{"question": "someone took private photos of me and shared them without consent", "expected": ["it:66E", "bns:77"]}
+{"question": "can a woman be thrown out of the shared household", "expected": ["dv:17", "dv:19"]}
+{"question": "how does a woman get a protection order against her husband", "expected": ["dv:18", "dv:12"]}
+{"question": "what counts as domestic violence", "expected": ["dv:3"]}
+{"question": "what is IPC 420 now", "expected": ["bns:318"]}
+{"question": "section 498A IPC", "expected": ["bns:85"]}
+{"question": "section 438 CrPC", "expected": ["bnss:482"]}
+{"question": "65B evidence act certificate", "expected": ["bsa:63"]}
+{"question": "best pizza place in Mysuru", "expected": []}
+{"question": "write a python function to sort a list", "expected": []}
+{"question": "who won the cricket world cup", "expected": []}
+{"question": "how do I bake a chocolate cake", "expected": []}
+{"question": "what is the weather tomorrow", "expected": []}
+{"question": "recommend a good movie", "expected": []}
+{"question": "the shopkeeper refuses to give a refund for a broken fridge", "expected": ["cpa:35", "cpa:2", "cpa:39"], "held_out": true}
+{"question": "my neighbour locked me inside a room", "expected": ["bns:127"], "held_out": true}
+{"question": "can police search my house at night without permission", "expected": ["bnss:185", "bnss:103", "bnss:44", "bnss:96"], "held_out": true}
+{"question": "do the police have to tell me why I am being arrested", "expected": ["bnss:47"], "held_out": true}
+{"question": "do I get a free lawyer if I cannot afford one", "expected": ["bnss:341", "constitution:39A"], "held_out": true}
+{"question": "the bank returned my cheque and the person is not paying me", "expected": ["ni:138"], "held_out": true}
+{"question": "how much time do I have to go to court after the cheque notice period ends", "expected": ["ni:142"], "held_out": true}
+{"question": "my in-laws are not letting me stay in the house", "expected": ["dv:17", "dv:19"], "held_out": true}
+{"question": "can the court order my husband to pay for my medical expenses", "expected": ["dv:20", "dv:22"], "held_out": true}
+{"question": "what happens if he disobeys the protection order", "expected": ["dv:31"], "held_out": true}
+{"question": "somebody made a fake document with my signature", "expected": ["bns:336", "bns:335"], "held_out": true}
+{"question": "a colleague touched me inappropriately and asks for sexual favours", "expected": ["bns:75", "bns:74"], "held_out": true}
+{"question": "my child has been kidnapped", "expected": ["bns:137", "bns:140", "bns:139"], "held_out": true}
+{"question": "can a child work in a factory", "expected": ["constitution:24"], "held_out": true}
+{"question": "can I be punished twice for the same crime", "expected": ["constitution:20", "bnss:337"], "held_out": true}
+{"question": "can I refuse to answer questions that make me look guilty", "expected": ["constitution:20", "bnss:180"], "held_out": true}
+{"question": "who appoints the governor of a state", "expected": ["constitution:155"], "held_out": true}
+{"question": "how do I give a complaint directly to a magistrate", "expected": ["bnss:223", "bnss:210"], "held_out": true}
+{"question": "penalty for an officer who does not reply to RTI", "expected": ["rti:20"], "held_out": true}
+{"question": "someone is pretending to be me using a computer to cheat people", "expected": ["it:66D", "it:66C"], "held_out": true}
+{"question": "can the government block a website", "expected": ["it:69A"], "held_out": true}
+{"question": "is free legal help for women available under domestic violence law", "expected": ["dv:5", "dv:9"], "held_out": true}

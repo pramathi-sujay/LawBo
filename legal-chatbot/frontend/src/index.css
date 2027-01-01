@@ -1,0 +1,97 @@
+/* The layout borrows from an annotated law book: the explanation in the main column, the
+   statute it relies on in the margin beside it. Mukta covers Latin and Devanagari. */
+:root {
+  --paper: #fbfbf9;
+  --ink: #1b2430;
+  --muted: #5b6675;
+  --rule: #d5d9df;
+  --blue: #1f4e8c;
+  --wash: #e8eef6;
+  --alert: #9a3412;
+  --statute: 'Literata', Georgia, serif;
+  color-scheme: light dark;
+  font: 400 1.0625rem/1.6 'Mukta', 'Noto Sans Kannada', system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #12171e;
+    --ink: #e4e8ee;
+    --muted: #9aa6b5;
+    --rule: #2f3844;
+    --blue: #8fb8ee;
+    --wash: #1d2835;
+    --alert: #f0a07a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+button, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; text-align: left; }
+button:disabled { cursor: default; opacity: 0.55; }
+a { color: var(--blue); }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.page { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2.5rem; max-width: 84rem; margin: 0 auto; padding: 0 1.25rem; }
+.chats { position: sticky; top: 0; height: 100dvh; overflow-y: auto; padding: 1rem 1rem 1rem 0; border-right: 1px solid var(--rule); font-size: 0.95rem; }
+h1 { font-size: 1.0625rem; font-weight: 600; margin: 0 0 1rem; }
+.new-chat { color: var(--blue); font-weight: 600; padding: 0.35rem 0; }
+.new-chat:hover:enabled { text-decoration: underline; }
+.chats ul { list-style: none; margin: 0.75rem 0 0; padding: 0; }
+.chats li { display: flex; align-items: center; gap: 0.25rem; border-radius: 4px; }
+.chats li.current { background: var(--wash); }
+.chats li > button:first-child { flex: 1; min-width: 0; padding: 0.4rem 0.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chats li > button:first-child:hover:enabled { text-decoration: underline; }
+.delete { color: var(--muted); padding: 0.4rem 0.5rem; font-size: 0.875rem; }
+.delete:hover:enabled { color: var(--alert); }
+.conversation { min-height: 100dvh; display: flex; flex-direction: column; }
+main { flex: 1; padding: 1.5rem 0 3rem; }
+
+.empty { padding-top: 10vh; max-width: 40rem; }
+.empty h2 { font: 600 clamp(1.6rem, 4vw, 2.25rem)/1.25 var(--statute); margin: 0 0 1.75rem; text-wrap: balance; }
+.empty ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.empty li { border-bottom: 1px solid var(--rule); }
+.empty li button { width: 100%; padding: 0.75rem 0; color: var(--blue); }
+.empty li button:hover { text-decoration: underline; }
+
+.question { font: 600 1.35rem/1.35 var(--statute); margin: 2rem 0 0.75rem; max-width: 40rem; scroll-margin-top: 1rem; overflow-wrap: anywhere; }
+.turn { display: grid; grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); gap: 1rem 2.5rem; padding-bottom: 2rem; border-bottom: 1px solid var(--rule); }
+.turn:last-child { border-bottom: 0; }
+.answer > :first-child { margin-top: 0; }
+.answer p, .answer ul, .answer ol { margin: 0 0 0.85rem; }
+.answer :is(h1, h2, h3, h4) { font-size: 1.0625rem; font-weight: 600; margin: 1.25rem 0 0.35rem; }
+.answer li { margin-bottom: 0.35rem; }
+.note { background: var(--wash); padding: 0.6rem 0.85rem; border-radius: 4px; }
+.waiting { color: var(--muted); }
+.warning, .error { color: var(--alert); }
+.cite { color: var(--blue); background: var(--wash); border-radius: 3px; padding: 0 0.4em; margin: 0 0.1em; font-size: 0.85em; font-weight: 600; line-height: 1.5; }
+.cite:hover { background: var(--blue); color: var(--paper); }
+
+.sources { font-size: 0.95rem; line-height: 1.45; }
+.source { border-top: 1px solid var(--rule); }
+.source:last-child { border-bottom: 1px solid var(--rule); }
+.source-head { display: flex; gap: 0.65rem; width: 100%; padding: 0.65rem 0; }
+.source-head:hover strong { text-decoration: underline; }
+.source-head strong { display: block; font-weight: 600; }
+.source-n { color: var(--blue); font-weight: 600; min-width: 1ch; }
+.source-label { color: var(--muted); }
+.source-body { padding: 0 0 0.85rem 1.25rem; }
+.statute { font: 400 0.95rem/1.6 var(--statute); white-space: pre-line; overflow-wrap: anywhere; max-height: 24rem; overflow-y: auto; margin: 0 0 0.5rem; }
+
+form { position: sticky; bottom: 0; background: var(--paper); padding: 0.75rem 0; }
+.ask { display: flex; gap: 0.5rem; align-items: flex-end; max-width: 40rem; }
+.ask textarea { flex: 1; min-width: 0; resize: none; field-sizing: content; max-height: 10rem; padding: 0.65rem 0.85rem; border: 1px solid var(--muted); border-radius: 6px; background: transparent; }
+.ask button { background: var(--blue); color: var(--paper); font-weight: 600; padding: 0.7rem 1.25rem; border-radius: 6px; white-space: nowrap; }
+.error { margin: 0 0 0.5rem; }
+.disclaimer { color: var(--muted); font-size: 0.875rem; margin: 0.5rem 0 0; }
+
+@media (max-width: 70rem) {
+  .turn { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 48rem) {
+  .page { display: block; }
+  .chats { position: static; height: auto; max-height: 11rem; padding: 0.75rem 0; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .chats h1 { margin-bottom: 0.25rem; }
+  .empty { padding-top: 1rem; }
+}

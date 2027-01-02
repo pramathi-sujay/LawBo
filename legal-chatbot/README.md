@@ -1,16 +1,20 @@
-# Legal Chatbot
+# LawBo
 
-Describe a legal problem in plain words and find out what Indian law says about it. Every answer
-links to the exact sections it came from. If the chatbot can't find an answer, it says so.
+![The LawBo start page](docs/lawbo.png)
+
+LawBo is a chatbot for Indian law. Describe a legal problem in plain words and find out what the
+law says about it. Every answer
+links to the exact sections it came from. If it can't find an answer, it says so.
 
 I first built a legal chatbot during my AI internship with IBM SkillsBuild x CSRBOX in 2024. That
 code was lost, so this is a fresh rebuild.
 
 ## Version 1
 
-- **Chat about your problem.** The chatbot asks a follow-up question when a missing fact matters.
+- **Chat about your problem.** LawBo asks a follow-up question when a missing fact matters.
 - **Know your rights.** It explains the law simply, next to the text of each section it used.
 - **Saved chats.** Come back to a conversation, or delete it.
+- **Light and dark mode.** Switch at the bottom of the menu. LawBo remembers your choice.
 
 It works best for police complaints (FIRs), cheque bounce and domestic violence.
 
@@ -34,7 +38,7 @@ understand --> ask a follow-up question
 1. **Understand.** Gemini reads the chat. It either asks for a missing fact or writes a search query.
 2. **Find the law.** Sections named in the question come first. Qdrant then searches by meaning and
    by keywords together, and merges the two lists.
-3. **Check.** If nothing is close enough, the chatbot says so instead of guessing.
+3. **Check.** If nothing is close enough, LawBo says so instead of guessing.
 4. **Explain.** Gemini gets the five best sections and must cite them. The code then checks the
    citations and warns the reader if any are missing or made up.
 

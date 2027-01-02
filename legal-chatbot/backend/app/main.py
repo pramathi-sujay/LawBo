@@ -30,7 +30,7 @@ def create_app(assistant: Assistant | None = None, database: Database | None = N
         yield
         app.state.db.close()
 
-    app = FastAPI(title="Legal Chatbot API", lifespan=lifespan)
+    app = FastAPI(title="LawBo API", lifespan=lifespan)
 
     @app.get("/api/health")
     def health() -> dict:

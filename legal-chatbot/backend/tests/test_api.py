@@ -1,6 +1,6 @@
 """These tests use a real PostgreSQL database:
 
-    TEST_DATABASE_URL=postgresql://localhost/legal_chatbot_test pytest
+    TEST_DATABASE_URL=postgresql://localhost/lawbo_test pytest
 """
 
 import json

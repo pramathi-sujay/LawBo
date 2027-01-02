@@ -1,3 +1,4 @@
+import { ChevronDown, ExternalLink, TriangleAlert } from 'lucide-react'
 import { useState } from 'react'
 import Markdown from 'react-markdown'
 import type { Message, Source } from './api'
@@ -38,7 +39,7 @@ export function Answer({ message, streaming }: Props) {
                 const source = sources.find((s) => s.n === n)
                 if (!source) return null
                 return (
-                  <button className="cite" title={source.label} aria-label={`Source ${n}: ${source.label}`}
+                  <button className={open === n ? 'cite open' : 'cite'} title={source.label} aria-label={`Source ${n}: ${source.label}`}
                     onClick={() => toggle(n)}>
                     {n}
                   </button>
@@ -49,12 +50,17 @@ export function Answer({ message, streaming }: Props) {
             {linkCitations(message.content)}
           </Markdown>
         ) : (
-          streaming && <p className="waiting">Reading the law…</p>
+          streaming && (
+            <p className="waiting" role="status">
+              {sources.length ? `Reading ${sources.length} sections…` : 'Looking into your question…'}
+            </p>
+          )
         )}
-        {warning && <p className="warning">{warning}</p>}
+        {warning && <p className="warning"><TriangleAlert size={18} aria-hidden /> {warning}</p>}
       </div>
       {shown.length > 0 && (
         <aside className="sources" aria-label="Sources">
+          <h3>{cited.size ? 'The law behind this answer' : 'Closest sections'}</h3>
           {shown.map((source) => (
             <SourceNote key={source.n} source={source} open={open === source.n}
               onToggle={() => toggle(source.n)} />
@@ -70,15 +76,16 @@ function SourceNote({ source, open, onToggle }: { source: Source; open: boolean;
     <section className={open ? 'source open' : 'source'}>
       <button className="source-head" aria-expanded={open} onClick={onToggle}>
         <span className="source-n">{source.n}</span>
-        <span>
+        <span className="source-name">
           <strong>{source.title}</strong>
-          <span className="source-label">{source.label}</span>
+          {source.label}
         </span>
+        <ChevronDown className="chevron" size={18} aria-hidden />
       </button>
       {open && (
         <div className="source-body">
           <p className="statute">{source.text}</p>
-          <a href={source.source_url} target="_blank" rel="noreferrer">Open the official PDF</a>
+          <a href={source.source_url} target="_blank" rel="noreferrer">Open the official PDF <ExternalLink size={15} aria-hidden /></a>
         </div>
       )}
     </section>

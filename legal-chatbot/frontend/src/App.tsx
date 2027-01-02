@@ -1,14 +1,9 @@
+import { ArrowUp, Menu } from 'lucide-react'
 import { type FormEvent, useEffect, useRef, useState } from 'react'
 import { Answer } from './Answer'
 import { ask, type Chat, deleteChat, listChats, loadChat, type Message } from './api'
 import { ChatList } from './ChatList'
-
-const EXAMPLES = [
-  'The police refused to register my FIR. What can I do?',
-  'I was given a cheque and it bounced. How do I get my money?',
-  'My husband hits me. What protection can I get?',
-  'What is IPC 420 called now?',
-]
+import { Welcome } from './Welcome'
 
 export default function App() {
   const [chats, setChats] = useState<Chat[]>([])
@@ -17,6 +12,7 @@ export default function App() {
   const [draft, setDraft] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
+  const [menuOpen, setMenuOpen] = useState(false) // only matters on small screens
   const input = useRef<HTMLTextAreaElement>(null)
   const lastQuestion = useRef<HTMLHeadingElement>(null)
 
@@ -36,6 +32,7 @@ export default function App() {
     setChatId(crypto.randomUUID())
     setMessages([])
     setError('')
+    setMenuOpen(false)
     input.current?.focus()
   }
 
@@ -45,6 +42,7 @@ export default function App() {
     try {
       setMessages(await loadChat(id))
       setChatId(id)
+      setMenuOpen(false)
     } catch (problem) {
       showError(problem)
     } finally {
@@ -93,27 +91,25 @@ export default function App() {
 
   const last = messages.length - 1
   return (
-    <div className="page">
+    <div className={menuOpen ? 'page menu-open' : 'page'}
+      onKeyDown={(event) => event.key === 'Escape' && setMenuOpen(false)}>
       <ChatList chats={chats} current={chatId} busy={busy} onNew={newChat} onOpen={openChat} onDelete={removeChat} />
+      <button className="backdrop" aria-label="Close saved chats" onClick={() => setMenuOpen(false)} />
 
       <div className="conversation">
+        <header className="topbar">
+          <button aria-label="Open saved chats" aria-expanded={menuOpen} onClick={() => setMenuOpen(true)}>
+            <Menu size={22} aria-hidden />
+          </button>
+          <img className="logo" src="/logo.svg" alt="LawBo" />
+        </header>
+
         <main>
-          {messages.length === 0 && (
-            <div className="empty">
-              <h2>Ask about Indian law. Read the section it comes from.</h2>
-              <ul>
-                {EXAMPLES.map((example) => (
-                  <li key={example}>
-                    <button onClick={() => send(example)} disabled={busy}>{example}</button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
+          {messages.length === 0 && <Welcome busy={busy} onAsk={send} />}
           {messages.map((message, i) =>
             message.role === 'user' ? (
               <h2 className="question" key={`${chatId}-${i}`} ref={i === last - 1 ? lastQuestion : undefined}>
-                {message.content}
+                <span>{message.content}</span>
               </h2>
             ) : (
               <Answer key={`${chatId}-${i}`} message={message} streaming={busy && i === last} />
@@ -131,7 +127,7 @@ export default function App() {
           <div className="ask">
             <textarea
               ref={input} value={draft} rows={1} maxLength={2000} aria-label="Your question"
-              placeholder="Describe what happened, or name a section"
+              placeholder="Describe what happened"
               onChange={(event) => setDraft(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
@@ -140,10 +136,13 @@ export default function App() {
                 }
               }}
             />
-            <button type="submit" disabled={busy || draft.trim().length < 2}>{busy ? 'Answering…' : 'Ask'}</button>
+            <button type="submit" aria-label="Ask" disabled={busy || draft.trim().length < 2}>
+              <ArrowUp size={20} aria-hidden />
+            </button>
           </div>
           <p className="disclaimer">
-            General information, not legal advice. Free legal aid: 15100. Emergency: 112. Women’s helpline: 181.
+            General information, not legal advice. Emergency <b>112</b>, women’s helpline <b>181</b>, free legal
+            aid <b>15100</b>.
           </p>
         </form>
       </div>

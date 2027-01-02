@@ -20,7 +20,7 @@ class Settings(BaseSettings):
     qdrant_url: str = ""
     qdrant_api_key: str = ""
 
-    database_url: str = "postgresql://localhost/legal_chatbot"
+    database_url: str = "postgresql://localhost/lawbo"
 
     top_k: int = 5  # sections given to the model for each question
     # Below this similarity, with no section named, the bot says it doesn't know.

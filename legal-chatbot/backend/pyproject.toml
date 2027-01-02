@@ -1,5 +1,5 @@
 [project]
-name = "legal-chatbot"
+name = "lawbo"
 version = "1.0.0"
 description = "Explains Indian law in plain language, with links to the exact sections"
 requires-python = ">=3.11"

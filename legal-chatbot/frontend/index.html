@@ -5,7 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Ask about Indian law and read the section it comes from." />
-    <title>Legal Chatbot</title>
+    <title>LawBo</title>
+    <script>
+      // Use the saved theme, or the computer's own setting on the first visit.
+      // This runs before the page is drawn, so the wrong theme never flashes.
+      document.documentElement.dataset.theme =
+        localStorage.getItem('theme') ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
   </head>
   <body>
     <div id="root"></div>
